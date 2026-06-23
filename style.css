@@ -1,0 +1,536 @@
+/* ==========================================================================
+   ApexPlanet Internship - Task 2
+   Custom CSS — Login & Registration System
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES — Color Palette & Theme Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Core palette — dark navy / teal / purple / cyan */
+  --navy-950: #060a17;
+  --navy-900: #0a0f24;
+  --navy-800: #10172f;
+  --navy-700: #161f3d;
+
+  --accent-cyan: #22d3ee;
+  --accent-teal: #2dd4bf;
+  --accent-purple: #8b5cf6;
+  --accent-blue: #3b82f6;
+  --accent-emerald: #34d399;
+
+  --gradient-primary: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 50%, var(--accent-teal) 100%);
+  --gradient-primary-hover: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+
+  --text-light: #f1f5f9;
+  --text-muted-light: #94a3b8;
+
+  --glass-bg: rgba(16, 23, 47, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: 20px;
+
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 40px rgba(34, 211, 238, 0.15);
+
+  --radius-lg: 24px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --transition-base: all 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE / RESET
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-light);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  position: relative;
+  background-color: var(--navy-950); /* fallback */
+}
+
+a {
+  text-decoration: none;
+}
+
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+
+.text-muted-light {
+  color: var(--text-muted-light) !important;
+}
+
+.link-accent {
+  color: var(--accent-cyan);
+  transition: var(--transition-base);
+}
+.link-accent:hover {
+  color: var(--accent-teal);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   3. ANIMATED PREMIUM BACKGROUND
+   -------------------------------------------------------------------------- */
+.bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Layered animated gradient base */
+.bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    -45deg,
+    var(--navy-950),
+    var(--navy-900),
+    #0d1b2e,
+    #131229,
+    var(--navy-900)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Subtle grid overlay for depth */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 75%);
+}
+
+/* Glowing blurred orbs / blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle at 30% 30%, var(--accent-cyan), transparent 70%);
+  animation: floatBlob1 16s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 480px;
+  height: 480px;
+  bottom: -160px;
+  right: -120px;
+  background: radial-gradient(circle at 60% 40%, var(--accent-purple), transparent 70%);
+  animation: floatBlob2 20s ease-in-out infinite;
+}
+
+.blob-3 {
+  width: 360px;
+  height: 360px;
+  top: 40%;
+  left: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--accent-teal), transparent 70%);
+  animation: floatBlob3 22s ease-in-out infinite;
+  opacity: 0.35;
+}
+
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(60px, 80px) scale(1.1); }
+  66%      { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(-70px, -50px) scale(1.08); }
+  66%      { transform: translate(30px, -90px) scale(0.96); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-45%, -55%) scale(1.15); }
+}
+
+/* Floating particles (pure CSS) */
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particles span {
+  position: absolute;
+  display: block;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  opacity: 0.5;
+  box-shadow: 0 0 8px 2px rgba(34, 211, 238, 0.6);
+  animation: particleFloat linear infinite;
+}
+
+.particles span:nth-child(1)  { left: 8%;  top: 90%;  animation-duration: 14s; animation-delay: 0s; }
+.particles span:nth-child(2)  { left: 18%; top: 95%;  animation-duration: 18s; animation-delay: 2s; background: var(--accent-teal); }
+.particles span:nth-child(3)  { left: 32%; top: 88%;  animation-duration: 16s; animation-delay: 1s; }
+.particles span:nth-child(4)  { left: 47%; top: 92%;  animation-duration: 20s; animation-delay: 4s; background: var(--accent-purple); }
+.particles span:nth-child(5)  { left: 61%; top: 85%;  animation-duration: 15s; animation-delay: 0.5s; }
+.particles span:nth-child(6)  { left: 74%; top: 93%;  animation-duration: 19s; animation-delay: 3s; background: var(--accent-teal); }
+.particles span:nth-child(7)  { left: 85%; top: 87%;  animation-duration: 13s; animation-delay: 1.5s; }
+.particles span:nth-child(8)  { left: 93%; top: 95%;  animation-duration: 21s; animation-delay: 2.5s; background: var(--accent-purple); }
+.particles span:nth-child(9)  { left: 55%; top: 96%;  animation-duration: 17s; animation-delay: 5s; }
+.particles span:nth-child(10) { left: 25%; top: 98%;  animation-duration: 22s; animation-delay: 1s; background: var(--accent-cyan); }
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  50%  { transform: translateY(-50vh) translateX(20px); opacity: 0.8; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100vh) translateX(-10px); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   4. NAVBAR
+   -------------------------------------------------------------------------- */
+.app-navbar {
+  background: rgba(10, 15, 36, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar-brand {
+  color: var(--text-light) !important;
+  font-size: 1.25rem;
+  letter-spacing: 0.3px;
+}
+
+.navbar-brand i {
+  color: var(--accent-cyan);
+}
+
+.nav-link {
+  color: var(--text-muted-light) !important;
+  font-weight: 500;
+  transition: var(--transition-base);
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-light) !important;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   5. PAGE LAYOUT
+   -------------------------------------------------------------------------- */
+.page-main {
+  min-height: calc(100vh - 140px);
+  padding: 3rem 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. GLASSMORPHISM CARD
+   -------------------------------------------------------------------------- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+  transition: var(--transition-base);
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-soft), 0 0 55px rgba(34, 211, 238, 0.22);
+  transform: translateY(-2px);
+}
+
+.glass-modal {
+  background: var(--navy-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-light);
+}
+
+.icon-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  font-size: 1.8rem;
+  color: var(--navy-950);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.35);
+}
+
+/* Fade-in entrance animation */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   7. FORM ELEMENTS
+   -------------------------------------------------------------------------- */
+.form-label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 0.4rem;
+}
+
+.input-group-custom .input-group-text {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-cyan);
+  border-right: none;
+}
+
+.input-group-custom .form-control {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-left: none;
+  color: var(--text-light);
+  padding: 0.65rem 0.9rem;
+}
+
+.input-group-custom .form-control::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.input-group-custom .form-control:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 0.18rem rgba(34, 211, 238, 0.18);
+  color: var(--text-light);
+}
+
+.input-group-custom:focus-within .input-group-text {
+  border-color: var(--accent-cyan);
+}
+
+.btn-toggle-pass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-left: none;
+  color: var(--text-muted-light);
+}
+
+.btn-toggle-pass:hover {
+  color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-check-input {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent-teal);
+  border-color: var(--accent-teal);
+}
+
+.form-check-label {
+  color: var(--text-muted-light);
+}
+
+.invalid-feedback {
+  color: #fb7185;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.valid-text {
+  color: var(--accent-emerald);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn-gradient {
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--navy-950);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-base);
+}
+
+.btn-gradient:hover {
+  background: var(--gradient-primary-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(34, 211, 238, 0.3);
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+.btn-outline-light {
+  border-color: var(--glass-border);
+  color: var(--text-light);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+}
+
+/* --------------------------------------------------------------------------
+   9. PASSWORD STRENGTH METER
+   -------------------------------------------------------------------------- */
+.strength-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   10. EMAIL AVAILABILITY CHECK
+   -------------------------------------------------------------------------- */
+.email-check-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+}
+
+/* --------------------------------------------------------------------------
+   11. SUCCESS MODAL ICON
+   -------------------------------------------------------------------------- */
+.success-icon {
+  font-size: 3.5rem;
+  color: var(--accent-emerald);
+  filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.5));
+}
+
+/* --------------------------------------------------------------------------
+   12. FOOTER
+   -------------------------------------------------------------------------- */
+.app-footer {
+  background: rgba(10, 15, 36, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-muted-light);
+}
+
+.footer-icons a {
+  color: var(--text-muted-light);
+  font-size: 1.1rem;
+  margin: 0 0.5rem;
+  transition: var(--transition-base);
+}
+
+.footer-icons a:hover {
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   13. TOASTS
+   -------------------------------------------------------------------------- */
+.toast {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-light);
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+/* --------------------------------------------------------------------------
+   14. RESPONSIVE TYPOGRAPHY & BREAKPOINTS
+   -------------------------------------------------------------------------- */
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+@media (max-width: 767.98px) {
+  .glass-card {
+    border-radius: var(--radius-md);
+  }
+  .blob-1, .blob-2, .blob-3 {
+    filter: blur(50px);
+  }
+  .icon-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-main {
+    padding: 2rem 0.5rem;
+  }
+  .blob-1 { width: 280px; height: 280px; }
+  .blob-2 { width: 300px; height: 300px; }
+  .blob-3 { width: 240px; height: 240px; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .bg-gradient,
+  .blob-1, .blob-2, .blob-3,
+  .particles span,
+  .fade-in-up {
+    animation: none !important;
+  }
+}
